@@ -247,6 +247,13 @@ WINAPI(DispatchMessageW)
 __winfnc void PostQuitMessage(int code) { (void)code; }
 WINAPI(PostQuitMessage)
 
+/* The driver only posts WM_QUIT to its notification thread on shutdown, then waits for it.
+ * GetMessageW above already returns 0, so that thread's loop has ended by itself. */
+__winfnc int PostThreadMessageW(DWORD thread_id, unsigned int msg, unsigned long long wp, long long lp) {
+    (void)thread_id;(void)msg;(void)wp;(void)lp; return 1;
+}
+WINAPI(PostThreadMessageW)
+
 __winfnc HANDLE RegisterDeviceNotificationW(HANDLE recipient, void *filter, DWORD flags) {
     (void)recipient;(void)filter;(void)flags; return (HANDLE)(uintptr_t)1;
 }

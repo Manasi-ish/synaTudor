@@ -134,3 +134,11 @@ __winfnc void ExitThread(DWORD exit_code) {
     pthread_exit((void*) (uintptr_t) exit_code);
 }
 WINAPI(ExitThread)
+
+/* The MSVC runtime ends _beginthreadex threads through this once GetModuleHandleExW(FROM_ADDRESS)
+ * succeeds. That call doesn't take a module reference here, so there is none to drop: only end the thread. */
+__winfnc void FreeLibraryAndExitThread(HANDLE module, DWORD exit_code) {
+    (void) module;
+    pthread_exit((void*) (uintptr_t) exit_code);
+}
+WINAPI(FreeLibraryAndExitThread)
